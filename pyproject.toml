@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gnuradio-vita49"
+version = "0.1.0"
+description = "GNU Radio VITA-49 PDU stubs"
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [
+  {name = "GNU Radio Community"}
+]
+dependencies = [
+  "numpy"
+]
+requires-python = ">=3.8"
+keywords = ["gnuradio", "vita49", "pdu"]
+classifiers = [
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License"
+]
+
+[project.urls]
+Homepage = "https://example.com/gnuradio-vita49"
+
+[tool.setuptools.data-files]
+# GRC blocks (Windows/Conda)
+"Library/share/gnuradio/grc/blocks" = [
+  "grc/vita49_receive.block.yml",
+  "grc/vita49_transmit.block.yml"
+]
+# (Optional) GRC blocks for Linux/macOS
+"share/gnuradio/grc/blocks" = [
+  "grc/vita49_receive.block.yml",
+  "grc/vita49_transmit.block.yml"
+]
+
+# Examples (Windows/Conda)
+"Library/share/gnuradio/examples/vita49" = [
+  "examples/rx_udp_vrt_pdu.grc",
+  "examples/tx_udp_vrt_pdu.grc",
+  "examples/roundtrip_local_zmq.grc"
+]
+# (Optional) Examples for Linux/macOS
+"share/gnuradio/examples/vita49" = [
+  "examples/rx_udp_vrt_pdu.grc",
+  "examples/tx_udp_vrt_pdu.grc",
+  "examples/roundtrip_local_zmq.grc"
+]

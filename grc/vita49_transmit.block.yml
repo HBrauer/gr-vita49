@@ -1,0 +1,21 @@
+file_format: 1
+id: vita49_transmit
+label: VITA-49 Transmit (Stub)
+category: VITA-49
+flags: [python]
+parameters: []
+templates:
+  imports: |
+    from gnuradio.vita49 import vita49_transmit as _vita49_transmit
+  make: _vita49_transmit.vita49_transmit()
+inputs:
+  - domain: message
+    id: in_pdu
+    label: in_pdu
+outputs:
+  - domain: message
+    id: out
+    label: out
+documentation: |
+  Placeholder VITA-49 transmit block. Forwards incoming PDUs unchanged.
+  TODO: Invoke the future common VITA-49 packing helpers here.

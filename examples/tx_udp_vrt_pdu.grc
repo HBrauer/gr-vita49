@@ -1,0 +1,56 @@
+options:
+  parameters:
+    author: gr-vita49
+    category: Custom
+    catch_exceptions: true
+    description: VITA-49 UDP transmit stub wiring.
+    generate_options: qt_gui
+    id: tx_udp_vrt_pdu
+    max_nouts: 0
+    realtime_scheduling: not_clocked
+    run_options: prompt
+    title: VITA-49 UDP Transmit Stub
+blocks:
+  - id: blocks_message_strobe
+    name: message_strobe_pdu_0
+    parameters:
+      affinity: ''
+      alias: ''
+      msg: pmt.cons(pmt.PMT_NIL, pmt.init_u8vector(1, [0]))
+      period: '1000'
+      type: PDU
+    states:
+      bus_sink: false
+      bus_source: false
+      coordinate: [100, 0]
+      enabled: true
+      rotation: 0
+      toggle: true
+  - id: vita49_transmit
+    name: vita49_transmit_0
+    parameters: {}
+    states:
+      bus_sink: false
+      bus_source: false
+      coordinate: [300, 0]
+      enabled: true
+      rotation: 0
+      toggle: true
+  - id: blocks_socket_pdu
+    name: socket_pdu_udp_client_0
+    parameters:
+      affinity: ''
+      alias: ''
+      host: 127.0.0.1
+      port: '51111'
+      type: UDP_CLIENT
+    states:
+      bus_sink: false
+      bus_source: false
+      coordinate: [500, 0]
+      enabled: true
+      rotation: 0
+      toggle: true
+connections:
+  - ['message_strobe_pdu_0', 'strobe', 'vita49_transmit_0', 'in_pdu']
+  - ['vita49_transmit_0', 'out', 'socket_pdu_udp_client_0', 'pdus']

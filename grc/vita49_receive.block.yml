@@ -1,0 +1,21 @@
+file_format: 1
+id: vita49_receive
+label: VITA-49 Receive (Stub)
+category: VITA-49
+flags: [python]
+parameters: []
+templates:
+  imports: |
+    from gnuradio.vita49 import vita49_receive as _vita49_receive
+  make: _vita49_receive.vita49_receive()
+inputs:
+  - domain: message
+    id: in
+    label: in
+outputs:
+  - domain: message
+    id: out
+    label: out
+documentation: |
+  Placeholder VITA-49 receive block. Forwards incoming PDUs unchanged.
+  TODO: Invoke the future common VITA-49 parsing helpers here.

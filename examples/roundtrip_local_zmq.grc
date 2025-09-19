@@ -1,0 +1,66 @@
+options:
+  parameters:
+    author: gr-vita49
+    category: Custom
+    catch_exceptions: true
+    description: Local ZMQ passthrough demo using VITA-49 stubs.
+    generate_options: qt_gui
+    id: roundtrip_local_zmq
+    max_nouts: 0
+    realtime_scheduling: not_clocked
+    run_options: prompt
+    title: VITA-49 Local ZMQ Roundtrip
+blocks:
+  - id: zeromq_sub_msg_source
+    name: zmq_sub_msg_source_0
+    parameters:
+      address: tcp://127.0.0.1:5555
+      affinity: ''
+      alias: ''
+      timeout: '100'
+      type: message
+    states:
+      bus_sink: false
+      bus_source: false
+      coordinate: [50, 0]
+      enabled: true
+      rotation: 0
+      toggle: true
+  - id: vita49_receive
+    name: vita49_receive_0
+    parameters: {}
+    states:
+      bus_sink: false
+      bus_source: false
+      coordinate: [230, -50]
+      enabled: true
+      rotation: 0
+      toggle: true
+  - id: vita49_transmit
+    name: vita49_transmit_0
+    parameters: {}
+    states:
+      bus_sink: false
+      bus_source: false
+      coordinate: [410, -50]
+      enabled: true
+      rotation: 0
+      toggle: true
+  - id: zeromq_pub_msg_sink
+    name: zmq_pub_msg_sink_0
+    parameters:
+      address: tcp://127.0.0.1:5556
+      affinity: ''
+      alias: ''
+      type: message
+    states:
+      bus_sink: false
+      bus_source: false
+      coordinate: [590, 0]
+      enabled: true
+      rotation: 0
+      toggle: true
+connections:
+  - ['zmq_sub_msg_source_0', 'out', 'vita49_receive_0', 'in']
+  - ['vita49_receive_0', 'out', 'vita49_transmit_0', 'in_pdu']
+  - ['vita49_transmit_0', 'out', 'zmq_pub_msg_sink_0', 'in']
